@@ -21,6 +21,7 @@ I'm Ruslan, I build AI automations for small business and share what I learn in 
 | 012 | [5 Claude Code plugins to install right now](012-plugins/) | PLUGINS |
 | 013 | [OpenJarvis: Stanford's free assistant on your laptop](013-jarvis/) | JARVIS |
 | 014 | [Your AI sales team: every lead answered, even at midnight](014-sales-team/) | SALES |
+| 015 | [Receipt agent: no more shoebox at tax time](015-receipts/) | RECEIPT |
 
 ## Before you install anything
 - Plugins and tools here are made by other people. Read what they do first.
