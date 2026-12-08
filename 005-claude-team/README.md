@@ -1,6 +1,6 @@
 # 5 free Claude plugins that work like a team
 
-From reel #025 (comment word: **TEAM**).
+From the reel where you comment **TEAM**.
 
 Five plugins for **Claude Code** (needs a paid Claude plan). Each one acts like a team member.
 

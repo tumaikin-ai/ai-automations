@@ -1,6 +1,6 @@
 # This ball is a customer: n8n booking blueprint
 
-From reel #026 (comment word: **BALL**).
+From the reel where you comment **BALL**.
 
 Four n8n blocks, from message to booked:
 

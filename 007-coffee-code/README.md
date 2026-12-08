@@ -1,6 +1,6 @@
 # This coffee ad was never filmed
 
-From reel #027 (comment word: **STYLE**).
+From the reel where you comment **STYLE**.
 
 One product, five ad styles, all made in code (Claude Code + Remotion + React Three Fiber). Put your product in the first prompt, then ask for each new style.
 

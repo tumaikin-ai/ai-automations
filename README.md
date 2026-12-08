@@ -7,20 +7,20 @@ I'm Ruslan, I build AI automations for small business and share what I learn in 
 
 | Reel | What's inside | Comment word |
 |------|---------------|--------------|
-| 033 | [6 AI employees that run your social media](033-ai-team/) | TEAM |
-| 025 | [5 free Claude plugins that work like a team](025-claude-team/) | TEAM |
-| 046 | [Your AI sales team: every lead answered, even at midnight](046-sales-team/) | SALES |
-| 041 | [5 Claude Code plugins to install right now](041-plugins/) | PLUGINS |
-| 032 | [Keep hitting your Claude limit? Use a better stack](032-claude-stack/) | STACK |
-| 011 | [How I make these videos with Claude Code](011-how-i-make/) | REEL |
-| 027 | [This coffee ad was never filmed](027-coffee-code/) | STYLE |
-| 026 | [This ball is a customer: n8n booking blueprint](026-ball-customer/) | BALL |
-| 024 | [Sellbird: a free AI agent that finds you customers](024-sellbird/) | BIRD |
-| 034 | [Why your AI bill grows: tokens cheat sheet](034-tokens/) | TOKENS |
-| 042 | [OpenJarvis: Stanford's free assistant on your laptop](042-jarvis/) | JARVIS |
-| 040 | [5 AI certificates that will actually get you hired](040-certificates/) | CERTIFICATE |
-| 006 | [5 free AI agent courses](006-free-courses/) | LEARN |
-| 005 | [5 Claude app ideas for your business](005-claude-apps/) | APP |
+| 001 | [5 Claude app ideas for your business](001-claude-apps/) | APP |
+| 002 | [5 free AI agent courses](002-free-courses/) | LEARN |
+| 003 | [How I make these videos with Claude Code](003-how-i-make/) | REEL |
+| 004 | [Sellbird: a free AI agent that finds you customers](004-sellbird/) | BIRD |
+| 005 | [5 free Claude plugins that work like a team](005-claude-team/) | TEAM |
+| 006 | [This ball is a customer: n8n booking blueprint](006-ball-customer/) | BALL |
+| 007 | [This coffee ad was never filmed](007-coffee-code/) | STYLE |
+| 008 | [Keep hitting your Claude limit? Use a better stack](008-claude-stack/) | STACK |
+| 009 | [6 AI employees that run your social media](009-ai-team/) | TEAM |
+| 010 | [Why your AI bill grows: tokens cheat sheet](010-tokens/) | TOKENS |
+| 011 | [5 AI certificates that will actually get you hired](011-certificates/) | CERTIFICATE |
+| 012 | [5 Claude Code plugins to install right now](012-plugins/) | PLUGINS |
+| 013 | [OpenJarvis: Stanford's free assistant on your laptop](013-jarvis/) | JARVIS |
+| 014 | [Your AI sales team: every lead answered, even at midnight](014-sales-team/) | SALES |
 
 ## Before you install anything
 - Plugins and tools here are made by other people. Read what they do first.

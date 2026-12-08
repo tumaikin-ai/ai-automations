@@ -1,6 +1,6 @@
 # Keep hitting your Claude limit? Use a better stack
 
-From reel #032 (comment word: **STACK**).
+From the reel where you comment **STACK**.
 
 Four plugins that help your Claude plan go further.
 

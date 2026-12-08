@@ -1,6 +1,6 @@
 # Your AI sales team: every lead answered, even at midnight
 
-From reel #046 (comment word: **SALES**).
+From the reel where you comment **SALES**.
 
 Five roles, one tool for each. Connect them all in **n8n**.
 

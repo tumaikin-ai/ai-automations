@@ -1,6 +1,6 @@
 # 5 free AI agent courses
 
-From reel #006 (comment word: **LEARN**).
+From the reel where you comment **LEARN**.
 
 1. Hugging Face AI Agents Course: [huggingface.co/learn/agents-course](https://huggingface.co/learn/agents-course)
 2. Microsoft AI Agents for Beginners: [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners)

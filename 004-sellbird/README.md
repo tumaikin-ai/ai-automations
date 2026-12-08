@@ -1,6 +1,6 @@
 # Sellbird: a free AI agent that finds you customers
 
-From reel #024 (comment word: **BIRD**).
+From the reel where you comment **BIRD**.
 
 Sellbird is free and open source, and runs on your Claude plan: [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird)
 

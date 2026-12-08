@@ -1,6 +1,6 @@
 # 6 AI employees that run your social media
 
-From reel #033 (comment word: **TEAM**).
+From the reel where you comment **TEAM**.
 
 A map of an AI content team: six roles and the tools behind each one. **n8n** connects them all.
 

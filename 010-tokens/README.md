@@ -1,6 +1,6 @@
 # Why your AI bill grows: tokens cheat sheet
 
-From reel #034 (comment word: **TOKENS**).
+From the reel where you comment **TOKENS**.
 
 Every time you use AI, a meter is running. The full cheat sheet (prices and six ways to pay less) is on the picture below.
 

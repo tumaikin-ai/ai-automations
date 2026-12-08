@@ -1,6 +1,6 @@
 # 5 Claude app ideas for your business
 
-From reel #005 (comment word: **APP**).
+From the reel where you comment **APP**.
 
 Claude can turn what it builds into a desktop app ("Install as app", beta, Mac and Windows, every plan).
 

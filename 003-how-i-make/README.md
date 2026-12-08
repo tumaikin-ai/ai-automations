@@ -1,6 +1,6 @@
 # How I make these videos with Claude Code
 
-From reel #011 (comment word: **REEL**).
+From the reel where you comment **REEL**.
 
 My exact prompts. Open **Claude Code** in an empty folder and paste them one by one.
 

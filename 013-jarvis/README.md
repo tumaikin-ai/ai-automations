@@ -1,6 +1,6 @@
 # OpenJarvis: Stanford's free assistant on your laptop
 
-From reel #042 (comment word: **JARVIS**).
+From the reel where you comment **JARVIS**.
 
 Link: [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis)
 

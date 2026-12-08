@@ -1,6 +1,6 @@
 # 5 Claude Code plugins to install right now
 
-From reel #041 (comment word: **PLUGINS**).
+From the reel where you comment **PLUGINS**.
 
 | # | Plugin | What it does | Link |
 |---|--------|--------------|------|
