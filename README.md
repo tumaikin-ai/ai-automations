@@ -22,6 +22,7 @@ I'm Ruslan, I build AI automations for small business and share what I learn in 
 | 013 | [OpenJarvis: Stanford's free assistant on your laptop](013-jarvis/) | JARVIS |
 | 014 | [Your AI sales team: every lead answered, even at midnight](014-sales-team/) | SALES |
 | 015 | [Receipt agent: no more shoebox at tax time](015-receipts/) | RECEIPT |
+| 016 | [Pitch your idea to 100 fake customers first](016-founder/) | FOUNDER |
 
 ## Before you install anything
 - Plugins and tools here are made by other people. Read what they do first.
