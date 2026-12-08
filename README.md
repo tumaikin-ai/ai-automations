@@ -15,7 +15,7 @@ I'm Ruslan, I build AI automations for small business and share what I learn in 
 | 006 | [This ball is a customer: n8n booking blueprint](006-ball-customer/) | BALL |
 | 007 | [This coffee ad was never filmed](007-coffee-code/) | STYLE |
 | 008 | [Keep hitting your Claude limit? Use a better stack](008-claude-stack/) | STACK |
-| 009 | [6 AI employees that run your social media](009-ai-team/) | TEAM |
+| 009 | [6 AI employees that run your social media](009-ai-team/) + **n8n blueprint** | TEAM |
 | 010 | [Why your AI bill grows: tokens cheat sheet](010-tokens/) | TOKENS |
 | 011 | [5 AI certificates that will actually get you hired](011-certificates/) | CERTIFICATE |
 | 012 | [5 Claude Code plugins to install right now](012-plugins/) | PLUGINS |

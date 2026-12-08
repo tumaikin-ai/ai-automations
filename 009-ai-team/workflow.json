@@ -1,0 +1,920 @@
+{
+  "name": "AI social media team (by @tumaikin_ai)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Your AI social media team (n8n blueprint)\nSix AI employees, one workflow. Runs every morning:\n1. **Researcher** finds trending posts in your hashtags (Apify)\n2. **Analyst** checks what worked for competitors (Apify)\n3. **Claude** picks one topic and writes a 30-second script\n4. **Creator** records the voice (ElevenLabs) and the talking video (HeyGen)\n5. **Approver**: you get the video in Telegram. Nothing posts without your tap\n6. **Publisher** posts it to Instagram, TikTok and YouTube Shorts (Blotato)\n\n**Setup (about 20 min):** fill the **Config** node, then add a credential on each grey node.\nFull guide: github.com/tumaikin-ai/ai-automations (folder 009-ai-team)\nMade by @tumaikin_ai",
+        "width": 520,
+        "height": 420,
+        "color": 4
+      },
+      "id": "86167da1-3896-5ce5-b1fb-0570cc43656e",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### What it costs to run\nEvery service here has its own plan. Check current prices before you switch it on:\nApify, Anthropic (Claude), ElevenLabs, HeyGen API (separate API wallet), Blotato.\nStart with **Execute workflow** by hand a few times before you turn on the schedule.",
+        "width": 520,
+        "height": 200,
+        "color": 3
+      },
+      "id": "b9a3fe9c-cf2b-5cd5-b9b5-8f324e3f318e",
+      "name": "Costs",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Editor (optional)\nThis blueprint posts the HeyGen video as it is.\nFor captions and motion graphics, edit it with Claude Code + Remotion on your computer (that's how @tumaikin_ai makes every reel), then send it to the Approver.",
+        "width": 360,
+        "height": 200,
+        "color": 6
+      },
+      "id": "d15c888d-7ef2-508a-aa53-ea0895401410",
+      "name": "Editor",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2560,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "f139152b-1a81-54d8-a283-6b46864c74c4",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f3e7fa1-200d-5a45-a749-54cf2439239b",
+              "name": "niche",
+              "value": "AI automation for small business",
+              "type": "string"
+            },
+            {
+              "id": "e353c9d4-95ff-51d1-a061-ed090c319ffe",
+              "name": "audience",
+              "value": "small business owners who are busy and not technical",
+              "type": "string"
+            },
+            {
+              "id": "afcadd6a-26e7-5e44-ad18-5576c6e5aa8d",
+              "name": "hashtags",
+              "value": "aiautomation,smallbusinesstips,chatgpt",
+              "type": "string"
+            },
+            {
+              "id": "ee87431d-13fe-548b-8648-6fec6b4fdaab",
+              "name": "competitor_accounts",
+              "value": "PASTE_account1,PASTE_account2",
+              "type": "string"
+            },
+            {
+              "id": "da6dba8a-a3ed-521d-94c4-acdd6700f6c9",
+              "name": "telegram_chat_id",
+              "value": "PASTE_your_chat_id",
+              "type": "string"
+            },
+            {
+              "id": "7848d288-3f3b-5353-8571-0a6371f660b8",
+              "name": "elevenlabs_voice_id",
+              "value": "PASTE_voice_id",
+              "type": "string"
+            },
+            {
+              "id": "fce419c9-ea42-5cb8-9a12-5656d0fd29cc",
+              "name": "heygen_avatar_id",
+              "value": "PASTE_avatar_id",
+              "type": "string"
+            },
+            {
+              "id": "f14c28a5-d11b-5b38-a4bb-ea1ac94082c9",
+              "name": "blotato_instagram_account",
+              "value": "PASTE_or_leave",
+              "type": "string"
+            },
+            {
+              "id": "032cec1a-f1c3-5c1b-95cd-15c84a3448d9",
+              "name": "blotato_tiktok_account",
+              "value": "PASTE_or_leave",
+              "type": "string"
+            },
+            {
+              "id": "0d2d1a28-df62-5a64-bffe-32c646faad76",
+              "name": "blotato_youtube_account",
+              "value": "PASTE_or_leave",
+              "type": "string"
+            },
+            {
+              "id": "5cbe63d9-4a3b-5a86-a36a-9c8a6b262345",
+              "name": "claude_model",
+              "value": "claude-sonnet-5-5",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3a6e3150-fd1f-5460-9465-5cf0bcc958b7",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apify~instagram-hashtag-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ hashtags: $('Config').first().json.hashtags.split(',').map(s => s.trim().replace(/^[@#]/, '')).filter(s => s && !s.startsWith('PASTE')), resultsType: 'posts', resultsLimit: 20 }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "b32e6012-273b-517f-8202-71a76232692d",
+      "name": "Researcher: trending (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apify~instagram-reel-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ username: $('Config').first().json.competitor_accounts.split(',').map(s => s.trim().replace(/^[@#]/, '')).filter(s => s && !s.startsWith('PASTE')), resultsLimit: 15 }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "c48bd596-916d-57f3-8b01-5fc71dac0388",
+      "name": "Analyst: competitors (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        300
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep the posts that did best, in a short text for Claude.\nconst pick = (o, keys) => { for (const k of keys) { const v = o[k]; if (v != null && v !== '') return v; } return null; };\nconst rows = (items, source) => items.map(i => i.json || {}).filter(j => !j.error).map(j => ({\n  source,\n  who: pick(j, ['ownerUsername', 'username']) || '',\n  score: Number(pick(j, ['videoPlayCount', 'videoViewCount', 'playCount']) || 0) + 10 * Number(pick(j, ['likesCount']) || 0),\n  text: String(pick(j, ['caption', 'text']) || '').replace(/\\s+/g, ' ').slice(0, 280),\n})).filter(r => r.text);\nconst all = [...rows($('Researcher: trending (Apify)').all(), 'trending'), ...rows($input.all(), 'competitor')]\n  .sort((a, b) => b.score - a.score).slice(0, 20);\nif (!all.length) throw new Error('Apify returned no posts. Check the hashtags, the accounts and the Apify credential.');\nreturn [{ json: { posts: all.map((r, i) => `${i + 1}. [${r.source}${r.who ? ' @' + r.who : ''}] ${r.text}`).join('\\n') } }];"
+      },
+      "id": "64b1c7cb-5444-5ccc-bf67-404b02fba06c",
+      "name": "Top posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1060,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $('Config').first().json.claude_model, max_tokens: 1500, messages: [{ role: 'user', content: 'You write short vertical videos for [NICHE]. Audience: [AUDIENCE].\\nBelow are posts that are doing well right now. Pick ONE idea that would help this audience today (say it in your own words) and write a 30-second talking-head script.\\nRules: hook first, 12 words max. Short spoken sentences. Only facts you are sure about. End with one call to action.\\nAnswer with JSON only: {\\\"title\\\": \\\"...\\\", \\\"script\\\": \\\"the words to say\\\", \\\"caption\\\": \\\"post caption\\\", \\\"hashtags\\\": [\\\"#...\\\"]}\\n\\nPosts:\\n'.replace('[NICHE]', $('Config').first().json.niche).replace('[AUDIENCE]', $('Config').first().json.audience) + $json.posts }] }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b15ee477-83cf-5680-91e1-8bfc4d6e558b",
+      "name": "Claude: pick topic + script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = ($input.first().json.content || []).map(c => c.text || '').join('');\nconst m = text.match(/\\{[\\s\\S]*\\}/);\nif (!m) throw new Error('Claude did not return JSON: ' + text.slice(0, 300));\nconst s = JSON.parse(m[0]);\nif (!s.script) throw new Error('No script in Claude answer');\nreturn [{ json: s }];"
+      },
+      "id": "d05ebabd-5731-5ef8-a3cb-d41761f9b236",
+      "name": "Parse script",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.elevenlabs.io/v1/text-to-speech/{{ $('Config').first().json.elevenlabs_voice_id }}?output_format=mp3_44100_128",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.script, model_id: 'eleven_multilingual_v2' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "b785e2bd-cfa4-500a-a2bd-f161b3436bea",
+      "name": "Creator: voice (ElevenLabs)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.heygen.com/v3/assets",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "1b21e91e-19e9-588f-bdca-09387ef43df4",
+      "name": "Creator: upload voice (HeyGen)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.heygen.com/v3/videos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ type: 'avatar', avatar_id: $('Config').first().json.heygen_avatar_id, audio_asset_id: ($json.data || $json).asset_id || ($json.data || $json).id, title: $('Parse script').first().json.title, aspect_ratio: '9:16', resolution: '1080p' }) }}",
+        "options": {}
+      },
+      "id": "1f278de6-7203-5145-b66f-c99eba18408b",
+      "name": "Creator: video (HeyGen)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 60,
+        "unit": "seconds"
+      },
+      "id": "02303b37-1167-5d8e-a2aa-1a523fbba4ce",
+      "name": "Wait 1 min",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2380,
+        300
+      ],
+      "webhookId": "ebe2ea61-fd63-5e5e-a0cc-cf7d756a4d60"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.heygen.com/v3/videos/{{ ($('Creator: video (HeyGen)').first().json.data || $('Creator: video (HeyGen)').first().json).video_id || ($('Creator: video (HeyGen)').first().json.data || $('Creator: video (HeyGen)').first().json).id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "bab1a9fe-7822-5a42-b72c-0a5196377773",
+      "name": "Creator: check video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "4cb0c323-694d-5d50-9847-e4b9fa28f7d9",
+              "leftValue": "={{ ($json.data || $json).status === 'completed' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bcc648e5-e112-5e8e-86bf-67bcea00ee29",
+      "name": "Video ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2820,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "8ed17571-f0f3-567a-9b6f-d1da7da326a3",
+              "leftValue": "={{ /fail|error/i.test(($json.data || $json).status || '') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "07fa5e05-fdad-5050-a753-05d29b2a1ee1",
+      "name": "Failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2820,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegram_chat_id }}",
+        "text": "=HeyGen could not make the video: {{ JSON.stringify(($json.data || $json).error || $json).slice(0, 500) }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "fa482909-61cf-583f-b35b-a7f0e24816c1",
+      "name": "Telegram: video failed",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3040,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $('Parse script').first().json;\nconst v = $input.first().json.data || $input.first().json;\nreturn [{ json: { video_url: v.video_url || v.url,\n  message: (`${s.title}\\n\\nScript:\\n${s.script}\\n\\nCaption:\\n${s.caption}\\n${(s.hashtags || []).join(' ')}`).slice(0, 3900) } }];"
+      },
+      "id": "d8cfd749-a509-53b6-9ee2-1e84bc77b7d7",
+      "name": "Review message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3040,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('Config').first().json.telegram_chat_id }}",
+        "file": "={{ $json.video_url }}",
+        "additionalFields": {}
+      },
+      "id": "7c760ca6-3d75-5b4f-82c0-62e97f5d77a0",
+      "name": "Telegram: send video",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3260,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Config').first().json.telegram_chat_id }}",
+        "message": "={{ $('Review message').first().json.message }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Post it",
+            "disapproveLabel": "Skip"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 12,
+              "resumeUnit": "hours"
+            }
+          }
+        }
+      },
+      "id": "392a0c89-eec5-5be7-9a9d-6f4c780c38cc",
+      "name": "Approver: post it?",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3480,
+        300
+      ],
+      "webhookId": "25f242e3-d2f8-55bf-8bc3-7be53c6ce65c"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "2e3250df-af94-5bc0-9226-dace66cae8ec",
+              "leftValue": "={{ $json.data && $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b806065c-0822-56e1-acae-b7f8deed0f02",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegram_chat_id }}",
+        "text": "=Skipped. Nothing was posted: {{ $('Parse script').first().json.title }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "151df126-39ba-5a6b-9e1d-fd7d4c58acf3",
+      "name": "Telegram: skipped",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3920,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $('Review message').first().json.video_url }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "df5e68ab-b0e9-521e-8fa1-1f9996de8b23",
+      "name": "Publisher: upload (Blotato)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst s = $('Parse script').first().json;\nconst media = $input.first().json.url;\nconst text = `${s.caption}\\n\\n${(s.hashtags || []).join(' ')}`;\nconst ok = id => id && !String(id).startsWith('PASTE');\nconst out = [];\nconst add = (name, accountId, platform, target) => {\n  if (!ok(accountId)) return;\n  out.push({ json: { name, body: { post: { accountId, content: { text, mediaUrls: [media], platform },\n    target: { targetType: platform, ...target } } } } });\n};\nadd('Instagram', cfg.blotato_instagram_account, 'instagram', { mediaType: 'reel' });\nadd('TikTok', cfg.blotato_tiktok_account, 'tiktok', { privacyLevel: 'PUBLIC_TO_EVERYONE', disabledComments: false,\n  disabledDuet: false, disabledStitch: false, isBrandedContent: false, isYourBrand: false, isAiGenerated: true });\nadd('YouTube', cfg.blotato_youtube_account, 'youtube', { title: s.title, privacyStatus: 'public',\n  shouldNotifySubscribers: true, isMadeForKids: false, containsSyntheticMedia: true });\nif (!out.length) throw new Error('Fill at least one blotato_*_account in Config');\nreturn out;"
+      },
+      "id": "d5325079-a66b-5d07-8de8-912ca1a00dae",
+      "name": "Build posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4140,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "48d3449a-1964-5a6f-9f17-67147e2c57a9",
+      "name": "Publisher: post (Blotato)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4360,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const names = $('Build posts').all().map(i => i.json.name);\nconst lines = $input.all().map((it, i) => `${names[i] || 'post'}: ${it.json.error ? 'error - ' + (it.json.error.message || JSON.stringify(it.json.error)) : 'sent'}`);\nreturn [{ json: { message: 'Posted:\\n' + lines.join('\\n') } }];"
+      },
+      "id": "38944883-0a7a-52c6-85a6-b522ca7339ca",
+      "name": "Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4580,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Config').first().json.telegram_chat_id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "82ef6f30-0d3c-5dbe-b3c2-3b4dad163aef",
+      "name": "Telegram: report",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4800,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Researcher: trending (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Researcher: trending (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Analyst: competitors (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyst: competitors (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Top posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Top posts": {
+      "main": [
+        [
+          {
+            "node": "Claude: pick topic + script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: pick topic + script": {
+      "main": [
+        [
+          {
+            "node": "Parse script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse script": {
+      "main": [
+        [
+          {
+            "node": "Creator: voice (ElevenLabs)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creator: voice (ElevenLabs)": {
+      "main": [
+        [
+          {
+            "node": "Creator: upload voice (HeyGen)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creator: upload voice (HeyGen)": {
+      "main": [
+        [
+          {
+            "node": "Creator: video (HeyGen)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creator: video (HeyGen)": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 min",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 min": {
+      "main": [
+        [
+          {
+            "node": "Creator: check video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creator: check video": {
+      "main": [
+        [
+          {
+            "node": "Video ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video ready?": {
+      "main": [
+        [
+          {
+            "node": "Review message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Failed?": {
+      "main": [
+        [
+          {
+            "node": "Telegram: video failed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 1 min",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review message": {
+      "main": [
+        [
+          {
+            "node": "Telegram: send video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram: send video": {
+      "main": [
+        [
+          {
+            "node": "Approver: post it?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approver: post it?": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Publisher: upload (Blotato)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram: skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publisher: upload (Blotato)": {
+      "main": [
+        [
+          {
+            "node": "Build posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build posts": {
+      "main": [
+        [
+          {
+            "node": "Publisher: post (Blotato)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publisher: post (Blotato)": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report": {
+      "main": [
+        [
+          {
+            "node": "Telegram: report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
