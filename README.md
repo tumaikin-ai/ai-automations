@@ -3,6 +3,8 @@
 Everything I promise in my reels lives here: maps, prompts, install commands and links.
 No need to comment and wait for a DM: open the folder for the reel and copy.
 
+🌐 **Website: [tumaikin.com](https://tumaikin.com/?ref=github)** · all the kits in one place: [tumaikin.com/kits](https://tumaikin.com/kits/?ref=github)
+
 I'm Ruslan, I build AI automations for small business and share what I learn in public (**@tumaikin_ai**).
 
 | Reel | What's inside | Comment word |
@@ -30,4 +32,4 @@ I'm Ruslan, I build AI automations for small business and share what I learn in 
 - Prices and features change. Each folder links to the source.
 
 ## Want it set up for you?
-Send me a DM on Instagram: **@tumaikin_ai**.
+Get a free quote and a one-page blueprint at **[tumaikin.com](https://tumaikin.com/?ref=github#contact)**, or send me a DM on Instagram: **[@tumaikin_ai](https://instagram.com/tumaikin_ai)**.
